@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Бронирование - RoyalStay{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card bg-dark border-gold shadow">
+                <div class="card-header bg-purple text-gold">
+                    <h2 class="mb-0">
+                        <i class="bi bi-calendar-check"></i> Бронирование
+                    </h2>
+                </div>
+                <div class="card-body">
+                    
+                    <div class="apartment-info mb-4 p-3 bg-dark-purple rounded">
+                        <div class="row align-items-center">
+                            <div class="col-md-3">
+                                <img src="{{ apartment.main_image.url }}" alt="{{ apartment.title }}" class="img-fluid rounded" style="height: 100px; object-fit: cover;">
+                            </div>
+                            <div class="col-md-6">
+                                <h5 class="text-gold">{{ apartment.title }}</h5>
+                                <p class="text-light mb-0">{{ apartment.address }}</p>
+                                <small class="text-muted">до {{ apartment.max_guests }} гостей</small>
+                            </div>
+                            <div class="col-md-3 text-end">
+                                <h4 class="text-gold">{{ apartment.price_per_night }} ₽/ночь</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-gold">Дата заезда</label>
+                                {{ form.check_in_date }}
+                                {% if form.check_in_date.errors %}
+                                    <div class="text-danger small mt-1">{{ form.check_in_date.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-gold">Дата выезда</label>
+                                {{ form.check_out_date }}
+                                {% if form.check_out_date.errors %}
+                                    <div class="text-danger small mt-1">{{ form.check_out_date.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-gold">Количество гостей</label>
+                                {{ form.guests }}
+                                {% if form.guests.errors %}
+                                    <div class="text-danger small mt-1">{{ form.guests.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-gold">Ваше имя</label>
+                                {{ form.client_name }}
+                                {% if form.client_name.errors %}
+                                    <div class="text-danger small mt-1">{{ form.client_name.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-gold">Телефон</label>
+                                {{ form.client_phone }}
+                                {% if form.client_phone.errors %}
+                                    <div class="text-danger small mt-1">{{ form.client_phone.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-gold">Email</label>
+                                {{ form.client_email }}
+                                {% if form.client_email.errors %}
+                                    <div class="text-danger small mt-1">{{ form.client_email.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label text-gold">Особые пожелания</label>
+                            {{ form.special_requests }}
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label text-gold">Контакт для экстренной связи</label>
+                            {{ form.emergency_contact }}
+                        </div>
+
+                        <div class="price-calculation p-3 bg-dark-purple rounded mb-4" 
+                            data-price-per-night="{{ apartment.price_per_night }}"
+                            data-deposit="{{ apartment.deposit }}">
+                            <h6 class="text-gold mb-3">Расчет стоимости:</h6>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-light">Цена за ночь:</span>
+                                <span class="text-light">{{ apartment.price_per_night }} ₽</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-light">Количество ночей:</span>
+                                <span class="text-light" id="nights-count">0</span>
+                            </div>
+                            {% if apartment.deposit > 0 %}
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-light">Залог:</span>
+                                <span class="text-light">{{ apartment.deposit }} ₽</span>
+                            </div>
+                            {% endif %}
+                            <hr class="border-gold">
+                            <div class="d-flex justify-content-between">
+                                <strong class="text-gold">Итого:</strong>
+                                <strong class="text-gold" id="total-price">0 ₽</strong>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{% url 'apartment_detail' apartment.id %}" class="btn btn-outline-gold me-md-2">
+                                <i class="bi bi-arrow-left"></i> Назад
+                            </a>
+                            <button type="submit" class="btn btn-gold">
+                                <i class="bi bi-check-lg"></i> Подтвердить бронирование
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const checkInInput = document.querySelector('input[name="check_in_date"]');
+    const checkOutInput = document.querySelector('input[name="check_out_date"]');
+    const nightsCount = document.getElementById('nights-count');
+    const totalPrice = document.getElementById('total-price');
+    
+    // Получение цены из data-атрибутов
+    const priceContainer = document.querySelector('.price-calculation');
+    const pricePerNight = parseFloat(priceContainer.dataset.pricePerNight);
+    const deposit = parseFloat(priceContainer.dataset.deposit);
+
+    function calculatePrice() {
+        if (checkInInput.value && checkOutInput.value) {
+            const checkIn = new Date(checkInInput.value);
+            const checkOut = new Date(checkOutInput.value);
+            
+            // Проверка, что дата выезда после даты заезда
+            if (checkOut <= checkIn) {
+                nightsCount.textContent = '0';
+                totalPrice.textContent = '0 ₽';
+                return;
+            }
+            
+            const nights = Math.ceil((checkOut - checkIn) / (1000 * 60 * 60 * 24));
+            
+            if (nights > 0) {
+                nightsCount.textContent = nights;
+                const total = (nights * pricePerNight) + deposit;
+                totalPrice.textContent = total.toLocaleString('ru-RU') + ' ₽';
+            } else {
+                nightsCount.textContent = '0';
+                totalPrice.textContent = '0 ₽';
+            }
+        }
+    }
+
+    checkInInput.addEventListener('change', calculatePrice);
+    checkOutInput.addEventListener('change', calculatePrice);
+
+    // Установка минимальных дат
+    const today = new Date().toISOString().split('T')[0];
+    checkInInput.min = today;
+    
+    // Для даты выезда минимальная дата - следующий день после заезда
+    checkInInput.addEventListener('change', function() {
+        if (this.value) {
+            const nextDay = new Date(this.value);
+            nextDay.setDate(nextDay.getDate() + 1);
+            checkOutInput.min = nextDay.toISOString().split('T')[0];
+            
+            if (checkOutInput.value && new Date(checkOutInput.value) < nextDay) {
+                checkOutInput.value = '';
+            }
+        }
+    });
+
+    // Инициализия расчета при загрузке
+    calculatePrice();
+});
+</script>
+{% endblock %}

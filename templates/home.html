@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}RoyalStay - Элитная аренда жилья{% endblock %}
+
+{% block content %}
+
+<section class="hero-section bg-dark-purple text-gold py-5">
+    <div class="container">
+        <div class="row align-items-center min-vh-80">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Найдите свой идеальный отдых</h1>
+                <p class="lead mb-4">Элитные апартаменты для самых требовательных гостей. Комфорт, роскошь и непревзойденный сервис.</p>
+                <div class="d-flex gap-3">
+                    <a href="{% url 'apartment_list' %}" class="btn btn-gold btn-lg">
+                        <i class="bi bi-search"></i> Найти жилье
+                    </a>
+                    <a href="#featured" class="btn btn-outline-gold btn-lg">
+                        <i class="bi bi-star"></i> Премиум варианты
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-image-container">
+                    <div class="hero-badge bg-gold text-dark">
+                        <i class="bi bi-award"></i> Лучший сервис 2025
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="search-section py-5 bg-dark">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card bg-purple text-gold border-gold">
+                    <div class="card-body p-4">
+                        <h3 class="text-center mb-4">
+                            <i class="bi bi-search-heart"></i> Поиск идеального жилья
+                        </h3>
+                        <form method="get" action="{% url 'apartment_list' %}" class="row g-3">
+                            <div class="col-md-3">
+                                <label class="form-label">Заезд</label>
+                                <input type="date" name="check_in" class="form-control bg-dark text-gold border-gold">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Выезд</label>
+                                <input type="date" name="check_out" class="form-control bg-dark text-gold border-gold">
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label">Гости</label>
+                                <select name="guests" class="form-select bg-dark text-gold border-gold">
+                                    <option value="1">1 гость</option>
+                                    <option value="2">2 гостя</option>
+                                    <option value="3">3 гостя</option>
+                                    <option value="4">4+ гостей</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label">Цена до</label>
+                                <input type="number" name="max_price" placeholder="руб/ночь" class="form-control bg-dark text-gold border-gold">
+                            </div>
+                            <div class="col-md-2 d-flex align-items-end">
+                                <button type="submit" class="btn btn-gold w-100">
+                                    <i class="bi bi-search"></i> Найти
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="benefits-section py-5 bg-dark-purple">
+    <div class="container">
+        <h2 class="text-center mb-5 text-gold">
+            <i class="bi bi-award"></i> Почему выбирают нас
+        </h2>
+        <div class="row text-center">
+            <div class="col-md-3 mb-4">
+                <div class="benefit-item">
+                    <i class="bi bi-shield-check text-gold" style="font-size: 3rem;"></i>
+                    <h5 class="text-gold mt-3">Безопасность</h5>
+                    <p class="text-light">Проверенные владельцы и безопасные сделки</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="benefit-item">
+                    <i class="bi bi-star text-gold" style="font-size: 3rem;"></i>
+                    <h5 class="text-gold mt-3">Премиум качество</h5>
+                    <p class="text-light">Только элитные апартаменты с лучшим сервисом</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="benefit-item">
+                    <i class="bi bi-headset text-gold" style="font-size: 3rem;"></i>
+                    <h5 class="text-gold mt-3">Поддержка 24/7</h5>
+                    <p class="text-light">Круглосуточная поддержка наших гостей</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="benefit-item">
+                    <i class="bi bi-geo-alt text-gold" style="font-size: 3rem;"></i>
+                    <h5 class="text-gold mt-3">Лучшие локации</h5>
+                    <p class="text-light">Апартаменты в самых престижных районах</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

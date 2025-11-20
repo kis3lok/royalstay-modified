@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Бронирование подтверждено - RoyalStay{% endblock %}
+
+{% block content %}
+<div class="container" id="booking-success" data-redirect-url="{% url 'home' %}" data-countdown="10">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 text-center py-5">
+            <div class="card bg-dark border-gold shadow-lg">
+                <div class="card-body py-5">
+                    <i class="bi bi-check-circle-fill text-gold display-1 mb-4"></i>
+                    <h1 class="card-title text-gold mb-4">Бронирование подтверждено!</h1>
+                    
+                    <div class="booking-details mb-4 p-4 bg-dark-purple rounded">
+                        <h4 class="text-gold mb-3">Детали бронирования</h4>
+                        <div class="row text-start">
+                            <div class="col-md-6">
+                                <p class="text-light"><strong>Номер брони:</strong> #{{ booking.id }}</p>
+                                <p class="text-light"><strong>Квартира:</strong> {{ booking.apartment.title }}</p>
+                                <p class="text-light"><strong>Даты:</strong> {{ booking.check_in_date|date:"d.m.Y" }} - {{ booking.check_out_date|date:"d.m.Y" }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="text-light"><strong>Гости:</strong> {{ booking.guests }}</p>
+                                <p class="text-light"><strong>Итого:</strong> {{ booking.total_price }} ₽</p>
+                                <p class="text-light"><strong>Статус:</strong> 
+                                    <span class="badge bg-{% if booking.status == 'confirmed' %}success{% else %}warning{% endif %}">
+                                        {{ booking.get_status_display }}
+                                    </span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="card-text lead mb-4">
+                        Ваше бронирование успешно создано! Наш менеджер свяжется с вами в ближайшее время для подтверждения.
+                    </p>
+                    
+                    <div class="mb-4">
+                        <p class="text-muted">Автоматический переход на главную через: <span id="countdown" class="text-gold">10</span> секунд</p>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                        <a href="{% url 'home' %}" class="btn btn-gold btn-lg me-md-2">
+                            <i class="bi bi-house"></i> На главную
+                        </a>
+                        <a href="{% url 'apartment_list' %}" class="btn btn-outline-gold btn-lg">
+                            <i class="bi bi-search"></i> Еще квартиры
+                        </a>
+                        <a href="{% url 'profile_detail' %}" class="btn btn-outline-gold btn-lg">
+                            <i class="bi bi-person"></i> Личный кабинет
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    let countdown = 10;
+    const countdownElement = document.getElementById('countdown');
+    
+    const timer = setInterval(function() {
+        countdown--;
+        countdownElement.textContent = countdown;
+        
+        if (countdown <= 0) {
+            clearInterval(timer);
+            window.location.href = "{% url 'home' %}";
+        }
+    }, 1000);
+});
+</script>
+{% endblock %}

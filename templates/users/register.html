@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Регистрация - RoyalStay{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card bg-dark border-gold shadow-lg">
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        <h2 class="text-gold">
+                            <i class="bi bi-house-heart"></i> RoyalStay
+                        </h2>
+                        <p class="text-light">Создайте аккаунт</p>
+                    </div>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label class="form-label text-gold">Имя пользователя</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-purple border-gold text-gold">
+                                    <i class="bi bi-person"></i>
+                                </span>
+                                {{ form.username }}
+                            </div>
+                            {% if form.username.errors %}
+                                <div class="text-danger small mt-1">{{ form.username.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label text-gold">Email</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-purple border-gold text-gold">
+                                    <i class="bi bi-envelope"></i>
+                                </span>
+                                {{ form.email }}
+                            </div>
+                            {% if form.email.errors %}
+                                <div class="text-danger small mt-1">{{ form.email.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label text-gold">Пароль</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-purple border-gold text-gold">
+                                    <i class="bi bi-lock"></i>
+                                </span>
+                                {{ form.password1 }}
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label text-gold">Подтвердите пароль</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-purple border-gold text-gold">
+                                    <i class="bi bi-lock-fill"></i>
+                                </span>
+                                {{ form.password2 }}
+                            </div>
+                            {% if form.password2.errors %}
+                                <div class="text-danger small mt-1">{{ form.password2.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <button type="submit" class="btn btn-gold w-100 mb-3">
+                            <i class="bi bi-person-plus me-2"></i>Зарегистрироваться
+                        </button>
+                        
+                        <div class="text-center">
+                            <a href="{% url 'login' %}" class="text-gold text-decoration-none">
+                                Уже есть аккаунт? Войти
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

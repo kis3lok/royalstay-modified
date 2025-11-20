@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Квартиры - RoyalStay{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        
+        <div class="col-lg-3 mb-4">
+            <div class="card bg-dark border-gold">
+                <div class="card-header bg-purple text-gold">
+                    <h5 class="mb-0"><i class="bi bi-funnel"></i> Фильтры</h5>
+                </div>
+                <div class="card-body">
+                    <form method="get" id="filter-form">
+                        {% for field in search_form %}
+                        <div class="mb-3">
+                            <label class="form-label text-gold">{{ field.label }}</label>
+                            {{ field }}
+                        </div>
+                        {% endfor %}
+                        <button type="submit" class="btn btn-gold w-100">
+                            <i class="bi bi-filter"></i> Применить
+                        </button>
+                        <a href="{% url 'apartment_list' %}" class="btn btn-outline-gold w-100 mt-2">
+                            <i class="bi bi-arrow-clockwise"></i> Сбросить
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="text-gold">
+                    <i class="bi bi-house-door"></i> Доступные квартиры
+                </h1>
+                <span class="badge bg-gold text-dark fs-6">{{ apartments|length }} вариантов</span>
+            </div>
+
+            {% if apartments %}
+            <div class="row">
+                {% for apartment in apartments %}
+                <div class="col-xl-4 col-md-6 mb-4">
+                    <div class="card h-100 bg-dark border-gold apartment-card">
+                        <div class="apartment-image">
+                            {% if apartment.main_image %}
+                                <img src="{{ apartment.main_image.url }}" class="card-img-top" alt="{{ apartment.title }}">
+                            {% else %}
+                                <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+                                    <i class="bi bi-house text-light" style="font-size: 3rem;"></i>
+                                </div>
+                            {% endif %}
+                            <div class="apartment-price">
+                                <span class="price-tag">{{ apartment.price_per_night }} ₽/ночь</span>
+                            </div>
+                            {% if apartment.is_available %}
+                            <div class="apartment-status available">Доступно</div>
+                            {% else %}
+                            <div class="apartment-status booked">Забронировано</div>
+                            {% endif %}
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title text-gold">{{ apartment.title }}</h5>
+                            <p class="card-text text-light small">{{ apartment.address }}</p>
+                            
+                            <div class="apartment-features mb-3">
+                                <span class="badge bg-purple me-1 mb-1">
+                                    <i class="bi bi-people"></i> {{ apartment.max_guests }}
+                                </span>
+                                <span class="badge bg-purple me-1 mb-1">
+                                    <i class="bi bi-house-door"></i> {{ apartment.area }}м²
+                                </span>
+                                <span class="badge bg-purple me-1 mb-1">
+                                    <i class="bi bi-door-closed"></i> {{ apartment.bedrooms }}
+                                </span>
+                                {% if apartment.has_wifi %}
+                                <span class="badge bg-purple me-1 mb-1">
+                                    <i class="bi bi-wifi"></i>
+                                </span>
+                                {% endif %}
+                                {% if apartment.has_parking %}
+                                <span class="badge bg-purple me-1 mb-1">
+                                    <i class="bi bi-car-front"></i>
+                                </span>
+                                {% endif %}
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center">
+                                <a href="{% url 'apartment_detail' apartment.pk %}" class="btn btn-outline-gold btn-sm">
+                                    <i class="bi bi-eye"></i> Подробнее
+                                </a>
+                                <small class="text-muted">
+                                    <i class="bi bi-star-fill text-gold"></i> {{ apartment.owner.rating }}
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+           
+            {% if is_paginated %}
+            <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center">
+                    {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link bg-dark border-gold text-gold" href="?page={{ page_obj.previous_page_number }}">
+                            <i class="bi bi-chevron-left"></i>
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    {% for num in page_obj.paginator.page_range %}
+                    <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                        <a class="page-link bg-dark border-gold text-gold" href="?page={{ num }}">{{ num }}</a>
+                    </li>
+                    {% endfor %}
+
+                    {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link bg-dark border-gold text-gold" href="?page={{ page_obj.next_page_number }}">
+                            <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+            {% endif %}
+
+            {% else %}
+            <div class="text-center py-5">
+                <i class="bi bi-house-x display-1 text-gold"></i>
+                <h3 class="text-gold mt-4">Квартиры не найдены</h3>
+                <p class="text-light">Попробуйте изменить параметры поиска или свяжитесь с нами</p>
+                <a href="{% url 'apartment_list' %}" class="btn btn-gold me-2">
+                    <i class="bi bi-arrow-clockwise"></i> Сбросить фильтры
+                </a>
+                <a href="{% url 'contact' %}" class="btn btn-outline-gold">
+                    <i class="bi bi-headset"></i> Связаться с нами
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ apartment.title }} - RoyalStay{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-gold">Главная</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'apartment_list' %}" class="text-gold">Квартиры</a></li>
+            <li class="breadcrumb-item active text-light">{{ apartment.title }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        
+        <div class="col-lg-8">
+            <div class="card bg-dark border-gold mb-4">
+                <div class="card-body p-0">
+                    <div id="apartmentCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="{{ apartment.main_image.url }}" class="d-block w-100" alt="{{ apartment.title }}" style="height: 400px; object-fit: cover;">
+                            </div>
+                            {% if apartment.image_2 %}
+                            <div class="carousel-item">
+                                <img src="{{ apartment.image_2.url }}" class="d-block w-100" alt="Фото 2" style="height: 400px; object-fit: cover;">
+                            </div>
+                            {% endif %}
+                            {% if apartment.image_3 %}
+                            <div class="carousel-item">
+                                <img src="{{ apartment.image_3.url }}" class="d-block w-100" alt="Фото 3" style="height: 400px; object-fit: cover;">
+                            </div>
+                            {% endif %}
+                            {% if apartment.image_4 %}
+                            <div class="carousel-item">
+                                <img src="{{ apartment.image_4.url }}" class="d-block w-100" alt="Фото 4" style="height: 400px; object-fit: cover;">
+                            </div>
+                            {% endif %}
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#apartmentCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#apartmentCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="card bg-dark border-gold mb-4">
+                <div class="card-header bg-purple text-gold">
+                    <h4 class="mb-0"><i class="bi bi-info-circle"></i> Описание</h4>
+                </div>
+                <div class="card-body">
+                    <p class="text-light">{{ apartment.description }}</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h6 class="text-gold">Характеристики:</h6>
+                            <ul class="list-unstyled text-light">
+                                <li><i class="bi bi-people text-gold me-2"></i> Гостей: до {{ apartment.max_guests }}</li>
+                                <li><i class="bi bi-house-door text-gold me-2"></i> Площадь: {{ apartment.area }}м²</li>
+                                <li><i class="bi bi-door-closed text-gold me-2"></i> Спальни: {{ apartment.bedrooms }}</li>
+                                <li><i class="bi bi-droplet text-gold me-2"></i> Ванные: {{ apartment.bathrooms }}</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-gold">Удобства:</h6>
+                            <ul class="list-unstyled text-light">
+                                {% if apartment.has_wifi %}
+                                <li><i class="bi bi-wifi text-gold me-2"></i> Wi-Fi</li>
+                                {% endif %}
+                                {% if apartment.has_tv %}
+                                <li><i class="bi bi-tv text-gold me-2"></i> Телевизор</li>
+                                {% endif %}
+                                {% if apartment.has_kitchen %}
+                                <li><i class="bi bi-egg-fried text-gold me-2"></i> Кухня</li>
+                                {% endif %}
+                                {% if apartment.has_parking %}
+                                <li><i class="bi bi-car-front text-gold me-2"></i> Парковка</li>
+                                {% endif %}
+                                {% if apartment.has_air_cond %}
+                                <li><i class="bi bi-snow text-gold me-2"></i> Кондиционер</li>
+                                {% endif %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="card bg-dark border-gold">
+                <div class="card-header bg-purple text-gold">
+                    <h4 class="mb-0"><i class="bi bi-chat-quote"></i> Отзывы</h4>
+                </div>
+                <div class="card-body">
+                    {% if reviews %}
+                        {% for review in reviews %}
+                        <div class="review-item mb-3 pb-3 border-bottom border-gold">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <h6 class="text-gold">{{ review.author_name }}</h6>
+                                <div class="text-gold">
+                                    {% for i in "12345" %}
+                                        {% if forloop.counter <= review.rating %}
+                                            <i class="bi bi-star-fill"></i>
+                                        {% else %}
+                                            <i class="bi bi-star"></i>
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <p class="text-light small mb-1">Останавливался {{ review.nights_stayed }} ночей</p>
+                            <p class="text-light">{{ review.text }}</p>
+                            <small class="text-muted">{{ review.created_at|date:"d.m.Y" }}</small>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-light text-center py-3">Пока нет отзывов. Будьте первым!</p>
+                    {% endif %}
+
+                    <button class="btn btn-outline-gold w-100 mt-3" data-bs-toggle="modal" data-bs-target="#reviewModal">
+                        <i class="bi bi-pencil"></i> Оставить отзыв
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="col-lg-4">
+            
+            <div class="card bg-dark border-gold mb-4">
+                <div class="card-header bg-purple text-gold">
+                    <h4 class="mb-0"><i class="bi bi-calendar-check"></i> Бронирование</h4>
+                </div>
+                <div class="card-body">
+                    <div class="price-info text-center mb-4">
+                        <h3 class="text-gold">{{ apartment.price_per_night }} ₽</h3>
+                        <small class="text-light">за ночь</small>
+                        {% if apartment.deposit > 0 %}
+                        <p class="text-light small mt-2">+ Залог: {{ apartment.deposit }} ₽</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-grid">
+                        <a href="{% url 'create_booking' apartment.id %}" class="btn btn-gold btn-lg">
+                            <i class="bi bi-check-lg"></i> Забронировать
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="card bg-dark border-gold">
+                <div class="card-header bg-purple text-gold">
+                    <h5 class="mb-0"><i class="bi bi-person"></i> Владелец</h5>
+                </div>
+                <div class="card-body text-center">
+                    {% if apartment.owner.photo %}
+                    <img src="{{ apartment.owner.photo.url }}" alt="{{ apartment.owner.name }}" class="rounded-circle mb-3" style="width: 80px; height: 80px; object-fit: cover;">
+                    {% else %}
+                    <i class="bi bi-person-circle text-gold" style="font-size: 4rem;"></i>
+                    {% endif %}
+                    <h6 class="text-gold">{{ apartment.owner.name }}</h6>
+                    <p class="text-light small">Опыт: {{ apartment.owner.experience }} лет</p>
+                    <div class="rating mb-3">
+                        <i class="bi bi-star-fill text-gold"></i>
+                        <span class="text-gold">{{ apartment.owner.rating }}</span>
+                    </div>
+                    <a href="{% url 'owner_detail' apartment.owner.id %}" class="btn btn-outline-gold btn-sm">
+                        <i class="bi bi-info-circle"></i> Профиль владельца
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="reviewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content bg-dark border-gold">
+            <div class="modal-header bg-purple text-gold">
+                <h5 class="modal-title">Оставить отзыв</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form method="post" action="{% url 'create_review' apartment.id %}">
+                    {% csrf_token %}
+                    {{ review_form.as_p }}
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-gold">Отправить отзыв</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

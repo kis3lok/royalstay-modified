@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Личный кабинет - RoyalStay{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card bg-dark border-gold shadow">
+                <div class="card-header bg-purple text-gold">
+                    <h3 class="mb-0">
+                        <i class="bi bi-person-circle me-2"></i>Личный кабинет
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            <div class="mb-3">
+                                <i class="bi bi-person-bounding-box text-gold" style="font-size: 5rem;"></i>
+                            </div>
+                            <h4 class="text-gold">{{ profile_user.username }}</h4>
+                            <p class="text-light">{{ profile_user.email }}</p>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="mb-4">
+                                <h5 class="text-gold">
+                                    <i class="bi bi-info-circle me-2"></i>Основная информация
+                                </h5>
+                                <hr class="border-gold">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <p class="text-light"><strong>Имя пользователя:</strong><br>{{ profile_user.username }}</p>
+                                    </div>
+                                    <div class="col-6">
+                                        <p class="text-light"><strong>Email:</strong><br>{{ profile_user.email }}</p>
+                                    </div>
+                                    <div class="col-6">
+                                        <p class="text-light"><strong>Имя:</strong><br>{{ profile_user.first_name|default:"Не указано" }}</p>
+                                    </div>
+                                    <div class="col-6">
+                                        <p class="text-light"><strong>Фамилия:</strong><br>{{ profile_user.last_name|default:"Не указана" }}</p>
+                                    </div>
+                                    <div class="col-12">
+                                        <p class="text-light"><strong>Дата регистрации:</strong><br>{{ profile_user.date_joined|date:"d.m.Y" }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <a href="{% url 'profile_edit' %}" class="btn btn-outline-gold">
+                                    <i class="bi bi-pencil me-2"></i>Редактировать профиль
+                                </a>
+                                <a href="{% url 'password_change' %}" class="btn btn-outline-gold">
+                                    <i class="bi bi-key me-2"></i>Сменить пароль
+                                </a>
+                                <a href="{% url 'apartment_list' %}" class="btn btn-gold">
+                                    <i class="bi bi-house me-2"></i>Найти жилье
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card bg-dark border-gold shadow mt-4">
+    <div class="card-header bg-purple text-gold">
+        <h5 class="mb-0">
+            <i class="bi bi-clock-history me-2"></i>История бронирований
+        </h5>
+    </div>
+    <div class="card-body">
+        {% if user.bookings.all %}
+            <div class="table-responsive">
+                <table class="table table-dark table-hover">
+                    <thead>
+                        <tr class="text-gold">
+                            <th>Квартира</th>
+                            <th>Даты</th>
+                            <th>Ночей</th>
+                            <th>Стоимость</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for booking in user.bookings.all %}
+                        <tr>
+                            <td>
+                                <a href="{% url 'apartment_detail' booking.apartment.id %}" class="text-gold">
+                                    {{ booking.apartment.title }}
+                                </a>
+                            </td>
+                            <td>
+                                {{ booking.check_in_date|date:"d.m.Y" }} - {{ booking.check_out_date|date:"d.m.Y" }}
+                            </td>
+                            <td>{{ booking.nights }}</td>
+                            <td>{{ booking.total_price }} руб.</td>
+                            <td>
+                                <span class="badge 
+                                    {% if booking.status == 'confirmed' %}bg-success
+                                    {% elif booking.status == 'pending' %}bg-warning
+                                    {% elif booking.status == 'completed' %}bg-info
+                                    {% else %}bg-danger{% endif %}">
+                                    {{ booking.get_status_display }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-4">
+                <i class="bi bi-calendar-x text-gold" style="font-size: 3rem;"></i>
+                <p class="text-light mt-3">У вас пока нет бронирований</p>
+                <a href="{% url 'apartment_list' %}" class="btn btn-gold">
+                    <i class="bi bi-search me-2"></i>Найти жилье
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

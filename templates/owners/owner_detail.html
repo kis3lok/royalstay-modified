@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ owner.name }} - RoyalStay{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex align-items-center">
+                {% if owner.photo %}
+                <img src="{{ owner.photo.url }}" alt="{{ owner.name }}" class="rounded-circle me-4" style="width: 100px; height: 100px; object-fit: cover;">
+                {% else %}
+                <i class="bi bi-person-circle text-gold me-4" style="font-size: 5rem;"></i>
+                {% endif %}
+                <div>
+                    <h1 class="text-gold mb-1">{{ owner.name }}</h1>
+                    <div class="d-flex align-items-center">
+                        <div class="rating me-3">
+                            <i class="bi bi-star-fill text-gold"></i>
+                            <span class="text-gold fs-5">{{ owner.rating }}</span>
+                        </div>
+                        {% if owner.is_verified %}
+                        <span class="badge bg-gold text-dark">
+                            <i class="bi bi-patch-check"></i> Проверенный владелец
+                        </span>
+                        {% endif %}
+                    </div>
+                    <p class="text-light mb-0">
+                        <i class="bi bi-award text-gold"></i> Опыт: {{ owner.experience }} лет
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card bg-dark border-gold mb-4">
+                <div class="card-header bg-purple text-gold">
+                    <h5 class="mb-0"><i class="bi bi-info-circle"></i> О владельце</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-light">{{ owner.description }}</p>
+                    <div class="contact-info mt-4">
+                        <h6 class="text-gold mb-3">Контактная информация:</h6>
+                        <p class="text-light">
+                            <i class="bi bi-telephone text-gold me-2"></i> {{ owner.phone }}
+                        </p>
+                        {% if owner.email %}
+                        <p class="text-light">
+                            <i class="bi bi-envelope text-gold me-2"></i> {{ owner.email }}
+                        </p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="card bg-dark border-gold mb-4">
+                <div class="card-header bg-purple text-gold">
+                    <h5 class="mb-0"><i class="bi bi-house-door"></i> Квартиры ({{ apartments|length }})</h5>
+                </div>
+                <div class="card-body">
+                    {% if apartments %}
+                    <div class="row">
+                        {% for apartment in apartments %}
+                        <div class="col-md-6 mb-3">
+                            <div class="apartment-item bg-dark-purple p-3 rounded">
+                                <div class="d-flex align-items-start">
+                                    <img src="{{ apartment.main_image.url }}" alt="{{ apartment.title }}" class="rounded me-3" style="width: 60px; height: 60px; object-fit: cover;">
+                                    <div>
+                                        <h6 class="text-gold mb-1">{{ apartment.title }}</h6>
+                                        <p class="text-light small mb-1">{{ apartment.price_per_night }} ₽/ночь</p>
+                                        <a href="{% url 'apartment_detail' apartment.id %}" class="btn btn-outline-gold btn-sm">
+                                            <i class="bi bi-eye"></i> Смотреть
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-light text-center py-3">У владельца пока нет доступных квартир</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="card bg-dark border-gold">
+                <div class="card-header bg-purple text-gold">
+                    <h5 class="mb-0"><i class="bi bi-chat-quote"></i> Отзывы</h5>
+                </div>
+                <div class="card-body">
+                    {% if reviews %}
+                        {% for review in reviews %}
+                        <div class="review-item mb-3 pb-3 border-bottom border-gold">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h6 class="text-gold">{{ review.author_name }}</h6>
+                                <div class="text-gold">
+                                    {% for i in "12345" %}
+                                        {% if forloop.counter <= review.rating %}
+                                            <i class="bi bi-star-fill"></i>
+                                        {% else %}
+                                            <i class="bi bi-star"></i>
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <p class="text-light small mb-1">
+                                Квартира: {{ review.apartment.title }} • 
+                                {{ review.nights_stayed }} ночей • 
+                                {{ review.stay_date|date:"m.Y" }}
+                            </p>
+                            <p class="text-light">{{ review.text }}</p>
+                            <small class="text-muted">{{ review.created_at|date:"d.m.Y" }}</small>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-light text-center py-3">Пока нет отзывов</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card bg-dark border-gold mb-4">
+                <div class="card-header bg-purple text-gold">
+                    <h5 class="mb-0"><i class="bi bi-graph-up"></i> Статистика</h5>
+                </div>
+                <div class="card-body">
+                    <div class="stats-item mb-3">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-light">Квартиры:</span>
+                            <span class="text-gold">{{ apartments|length }}</span>
+                        </div>
+                    </div>
+                    <div class="stats-item mb-3">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-light">Общий рейтинг:</span>
+                            <span class="text-gold">{{ owner.rating }}/5</span>
+                        </div>
+                    </div>
+                    <div class="stats-item mb-3">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-light">Опыт работы:</span>
+                            <span class="text-gold">{{ owner.experience }} лет</span>
+                        </div>
+                    </div>
+                    <div class="stats-item">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-light">Статус:</span>
+                            {% if owner.is_verified %}
+                            <span class="badge bg-gold text-dark">Проверен</span>
+                            {% else %}
+                            <span class="badge bg-secondary">На проверке</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card bg-dark border-gold">
+                <div class="card-header bg-purple text-gold">
+                    <h5 class="mb-0"><i class="bi bi-telephone"></i> Связаться</h5>
+                </div>
+                <div class="card-body text-center">
+                    <a href="tel:{{ owner.phone }}" class="btn btn-gold w-100 mb-2">
+                        <i class="bi bi-telephone"></i> Позвонить
+                    </a>
+                    {% if owner.email %}
+                    <a href="mailto:{{ owner.email }}" class="btn btn-outline-gold w-100">
+                        <i class="bi bi-envelope"></i> Написать
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

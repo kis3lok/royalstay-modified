@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Контакты - RoyalStay{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="text-gold mb-4">
+                <i class="bi bi-headset"></i> Контакты
+            </h1>
+            <p class="lead text-light">Мы всегда готовы помочь вам с выбором идеального жилья</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-4 mb-4">
+            <div class="card bg-dark border-gold h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-geo-alt text-gold" style="font-size: 3rem;"></i>
+                    <h5 class="text-gold mt-3">Адрес</h5>
+                    <p class="text-light">г. Москва, Пресненская наб., 12</p>
+                    <p class="text-muted">Бизнес-центр "Башня Федерация"</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 mb-4">
+            <div class="card bg-dark border-gold h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-telephone text-gold" style="font-size: 3rem;"></i>
+                    <h5 class="text-gold mt-3">Телефон</h5>
+                    <p class="text-light">+7 (999) 123-45-67</p>
+                    <p class="text-muted">Ежедневно с 9:00 до 22:00</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 mb-4">
+            <div class="card bg-dark border-gold h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-envelope text-gold" style="font-size: 3rem;"></i>
+                    <h5 class="text-gold mt-3">Email</h5>
+                    <p class="text-light">info@royalstay.ru</p>
+                    <p class="text-muted">Ответим в течение 2 часов</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-lg-8 mx-auto">
+            <div class="card bg-dark border-gold">
+                <div class="card-header bg-purple text-gold">
+                    <h4 class="mb-0"><i class="bi bi-chat-dots"></i> Напишите нам</h4>
+                </div>
+                <div class="card-body">
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-gold">Ваше имя</label>
+                                <input type="text" class="form-control bg-dark text-gold border-gold" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-gold">Email</label>
+                                <input type="email" class="form-control bg-dark text-gold border-gold" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-gold">Тема</label>
+                            <select class="form-select bg-dark text-gold border-gold">
+                                <option>Общий вопрос</option>
+                                <option>Бронирование</option>
+                                <option>Техническая поддержка</option>
+                                <option>Сотрудничество</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label text-gold">Сообщение</label>
+                            <textarea class="form-control bg-dark text-gold border-gold" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-gold w-100">
+                            <i class="bi bi-send"></i> Отправить сообщение
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card bg-dark border-gold">
+                <div class="card-header bg-purple text-gold">
+                    <h5 class="mb-0"><i class="bi bi-map"></i> Мы на карте</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="map-container" style="height: 550px; background: linear-gradient(45deg, #2d1b69, #1a1a1a);">
+                        <div class="d-flex justify-content-center align-items-center h-100">
+                            <div class="text-center">
+                                <i class="bi bi-geo-alt-fill text-gold" style="font-size: 4rem;"></i>
+                                <script type="text/javascript" charset="utf-8" async src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A62d82e77a26ce98924051dc44aeeb868abe73c9b6595ec5d85c14359338b4d2b&amp;width=1280&amp;height=385&amp;lang=ru_RU&amp;scroll=true"></script>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card bg-dark border-gold">
+                <div class="card-header bg-purple text-gold">
+                    <h4 class="mb-0"><i class="bi bi-question-circle"></i> Частые вопросы</h4>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item bg-dark border-gold">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button bg-dark text-gold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    Как забронировать квартиру?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-light">
+                                    Выберите понравившуюся квартиру, укажите даты заезда/выезда и количество гостей. 
+                                    Заполните форму бронирования, и наш менеджер свяжется с вами для подтверждения.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item bg-dark border-gold">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed bg-dark text-gold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    Нужен ли залог?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-light">
+                                    Да, для большинства апартаментов требуется залог. Размер залога указан на странице квартиры. 
+                                    Залог возвращается после выезда при отсутствии повреждений.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item bg-dark border-gold">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed bg-dark text-gold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    Можно ли с животными?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-light">
+                                    Это зависит от правил конкретного апартамента. Информация о возможности размещения 
+                                    с животными указана в описании квартиры.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

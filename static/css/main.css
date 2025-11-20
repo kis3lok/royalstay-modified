@@ -1,0 +1,240 @@
+:root {
+    --dark-bg: #0a0a0a;
+    --purple: #6a0dad;
+    --dark-purple: #4b0082;
+    --gold: #ffd700;
+    --light-gold: #fff8dc;
+    --text-light: #ffffff;
+    --text-muted: #cccccc;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.bg-purple {
+    background-color: var(--purple) !important;
+}
+
+.bg-dark-purple {
+    background-color: var(--dark-purple) !important;
+}
+
+.bg-gold {
+    background-color: var(--gold) !important;
+    color: #000 !important;
+}
+
+.text-gold {
+    color: var(--gold) !important;
+}
+
+.text-gold-hover:hover {
+    color: var(--gold) !important;
+}
+
+.border-gold {
+    border-color: var(--gold) !important;
+}
+
+.btn-gold {
+    background-color: var(--gold);
+    color: #000;
+    border: none;
+    font-weight: 600;
+}
+
+.btn-gold:hover {
+    background-color: var(--light-gold);
+    color: #000;
+}
+
+.btn-outline-gold {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.btn-outline-gold:hover {
+    background-color: var(--gold);
+    color: #000;
+}
+
+.card {
+    background-color: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+}
+
+.apartment-card {
+    overflow: hidden;
+}
+
+.apartment-image {
+    position: relative;
+    overflow: hidden;
+    height: 250px;
+}
+
+.apartment-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.apartment-card:hover .apartment-image img {
+    transform: scale(1.1);
+}
+
+.apartment-price {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+}
+
+.price-tag {
+    background: var(--gold);
+    color: #000;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* Навигация */
+.navbar-brand {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.nav-link {
+    transition: color 0.3s ease;
+}
+
+/* Герой секция */
+.hero-section {
+    background: linear-gradient(135deg, var(--dark-purple) 0%, var(--dark-bg) 100%);
+}
+
+.hero-image-container {
+    position: relative;
+}
+
+.hero-badge {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+}
+
+/* Формы */
+.form-control, .form-select {
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--gold);
+    color: var(--text-light);
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: rgba(0, 0, 0, 0.5);
+    border-color: var(--gold);
+    color: var(--text-light);
+    box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.25);
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+}
+
+/* Утилиты */
+.min-vh-80 {
+    min-height: 80vh;
+}
+
+.text-gold-hover:hover {
+    color: var(--gold) !important;
+}
+
+/* Анимации */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .hero-section {
+        text-align: center;
+        padding: 2rem 0;
+    }
+    
+    .display-4 {
+        font-size: 2.5rem;
+    }
+    
+    .btn-lg {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Специальные эффекты */
+.glow-text {
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.border-gradient {
+    border: 2px solid transparent;
+    background: linear-gradient(45deg, var(--purple), var(--gold)) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+apartment-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.apartment-image img {
+    transition: transform 0.3s ease;
+}
+
+.apartment-card:hover .apartment-image img {
+    transform: scale(1.1);
+}
+
+.price-tag {
+    background: var(--gold);
+    color: #000;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+}
+
+.image-placeholder {
+    background: linear-gradient(45deg, #2d1b69, #1a1a1a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 3rem;
+}
